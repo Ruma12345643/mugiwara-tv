@@ -1,124 +1,114 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MUGIWARA TV - Watch</title>
+<title>MUGIWARA TV - Watch Anime</title>
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#090b10;
+ color:white;
+ font-family:Arial,sans-serif
 }
-
-body {
-  background: #090b10;
-  color: white;
-  font-family: Arial, sans-serif;
+header{
+ background:#11141c;
+ padding:17px 5%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ border-bottom:1px solid #252b38
 }
-
-header {
-  background: #11141c;
-  padding: 18px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+.logo{
+ color:#ff3939;
+ font-size:23px;
+ font-weight:900
 }
-
-.logo {
-  color: #ff3939;
-  font-size: 23px;
-  font-weight: bold;
+header a{
+ color:#ddd;
+ text-decoration:none
 }
-
-header a {
-  color: white;
-  text-decoration: none;
+.container{
+ max-width:1000px;
+ margin:auto;
+ padding:25px 5%
 }
-
-main {
-  padding: 20px;
-  max-width: 1000px;
-  margin: auto;
+h1{font-size:27px;margin-bottom:8px}
+.meta{color:#aaa;font-size:14px;margin-bottom:20px}
+.player{
+ width:100%;
+ aspect-ratio:16/9;
+ background:#000;
+ border-radius:10px;
+ overflow:hidden;
+ border:1px solid #292e39
 }
-
-.player {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  background: #000;
-  border: 1px solid #292d38;
-  border-radius: 10px;
-  overflow: hidden;
+video{
+ width:100%;
+ height:100%;
+ display:block;
+ background:#000
 }
-
-video {
-  width: 100%;
-  height: 100%;
-  display: block;
-  background: #000;
+.notice{
+ color:#999;
+ font-size:13px;
+ line-height:1.6;
+ margin-top:12px
 }
-
-h2 {
-  margin: 20px 0 10px;
+.controls{
+ display:flex;
+ gap:10px;
+ margin:20px 0;
+ flex-wrap:wrap
 }
-
-.info {
-  color: #aaa;
-  margin-bottom: 20px;
+button{
+ background:#ff3939;
+ color:white;
+ border:0;
+ border-radius:7px;
+ padding:12px 18px;
+ font-size:14px;
+ cursor:pointer
 }
-
-.episodes {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
-  margin-top: 15px;
+button:disabled{
+ opacity:.4;
+ cursor:not-allowed
 }
-
-.episode {
-  background: #191d27;
-  color: white;
-  padding: 14px 5px;
-  border: 1px solid #333;
-  border-radius: 6px;
-  cursor: pointer;
+h2{
+ font-size:20px;
+ margin-top:30px;
+ margin-bottom:15px
 }
-
-.episode.active {
-  background: #ff3939;
-  border-color: #ff3939;
+.episode-list{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:10px
 }
-
-.controls {
-  display: flex;
-  gap: 12px;
-  margin-top: 20px;
+.episode{
+ background:#171b25;
+ color:white;
+ border:1px solid #303747;
+ border-radius:7px;
+ padding:14px 5px;
+ cursor:pointer
 }
-
-.controls button {
-  flex: 1;
-  padding: 13px;
-  background: #ff3939;
-  color: white;
-  border: none;
-  border-radius: 6px;
-  font-weight: bold;
+.episode.active{
+ background:#ff3939;
+ border-color:#ff3939
 }
-
-.controls button:disabled {
-  opacity: 0.4;
+footer{
+ background:#11141c;
+ color:#888;
+ text-align:center;
+ padding:22px;
+ margin-top:40px;
+ font-size:13px
 }
-
-.note {
-  color: #888;
-  font-size: 12px;
-  margin-top: 20px;
-}
-
-@media(max-width: 500px) {
-  main { padding: 14px; }
-  .episodes { grid-template-columns: repeat(3, 1fr); }
+@media(max-width:450px){
+ .episode-list{grid-template-columns:repeat(3,1fr)}
+ h1{font-size:23px}
 }
 </style>
 </head>
@@ -126,92 +116,142 @@ h2 {
 <body>
 
 <header>
-  <div class="logo">MUGIWARA TV</div>
-  <a href="index.html">Home</a>
+ <div class="logo">MUGIWARA TV</div>
+ <a href="index.html">← Home</a>
 </header>
 
-<main>
+<main class="container">
 
-  <div class="player">
-    <video id="videoPlayer" controls playsinline></video>
-  </div>
+ <h1 id="animeTitle">Loading Anime...</h1>
+ <p class="meta" id="animeGenre">Anime</p>
 
-  <h2 id="episodeTitle">One Piece - Episode 1</h2>
-  <p class="info">Adventure • Action • Fantasy</p>
+ <div class="player">
+  <video id="videoPlayer" controls playsinline preload="metadata">
+   Your browser does not support video playback.
+  </video>
+ </div>
 
-  <div class="controls">
-    <button id="previous">Previous</button>
-    <button id="next">Next Episode</button>
-  </div>
+ <p class="notice" id="playerNotice">
+  Select an episode below. Playback requires an authorized video source.
+ </p>
 
-  <h2>Episodes</h2>
-  <div class="episodes" id="episodeList"></div>
+ <div class="controls">
+  <button id="previousButton">← Previous</button>
+  <button id="nextButton">Next →</button>
+ </div>
 
-  <p class="note">
-    Playback requires an authorized video source.
-  </p>
+ <h2>Episodes</h2>
+ <div class="episode-list" id="episodeList"></div>
 
 </main>
 
+<footer>
+ MUGIWARA TV · Anime experience
+</footer>
+
 <script>
-const episodes = [
-  "Episode 1",
-  "Episode 2",
-  "Episode 3",
-  "Episode 4",
-  "Episode 5",
-  "Episode 6",
-  "Episode 7",
-  "Episode 8"
-];
+const animeData = {
+ "one-piece":{
+  title:"One Piece",
+  genre:"Adventure • Action • Fantasy",
+  episodes:8
+ },
+ "naruto":{
+  title:"Naruto Shippuden",
+  genre:"Action • Adventure",
+  episodes:8
+ },
+ "demon-slayer":{
+  title:"Demon Slayer",
+  genre:"Action • Fantasy",
+  episodes:8
+ },
+ "jujutsu-kaisen":{
+  title:"Jujutsu Kaisen",
+  genre:"Action • Supernatural",
+  episodes:8
+ }
+};
 
-let currentEpisode = 0;
+const params = new URLSearchParams(window.location.search);
+const slug = params.get("anime") || "one-piece";
 
-const title = document.getElementById("episodeTitle");
-const list = document.getElementById("episodeList");
+const anime = animeData[slug] || {
+ title:"Anime Not Found",
+ genre:"Please return to Home",
+ episodes:0
+};
+
+let currentEpisode = 1;
+
+const titleElement = document.getElementById("animeTitle");
+const genreElement = document.getElementById("animeGenre");
+const episodeList = document.getElementById("episodeList");
 const player = document.getElementById("videoPlayer");
-const previous = document.getElementById("previous");
-const next = document.getElementById("next");
+const notice = document.getElementById("playerNotice");
+const previousButton = document.getElementById("previousButton");
+const nextButton = document.getElementById("nextButton");
 
-function showEpisode(index) {
-  currentEpisode = index;
-  title.textContent = "One Piece - " + episodes[index];
+titleElement.textContent = anime.title;
+genreElement.textContent = anime.genre;
 
-  list.innerHTML = "";
+function selectEpisode(number){
+ if(number < 1 || number > anime.episodes) return;
 
-  episodes.forEach((episode, i) => {
-    const button = document.createElement("button");
-    button.className = "episode" + (i === index ? " active" : "");
-    button.textContent = episode;
+ currentEpisode = number;
 
-    button.addEventListener("click", () => {
-      showEpisode(i);
-    });
+ player.pause();
+ player.removeAttribute("src");
+ player.load();
 
-    list.appendChild(button);
-  });
+ notice.textContent =
+  "Episode " + number +
+  " selected. Playback requires an authorized video source.";
 
-  previous.disabled = index === 0;
-  next.disabled = index === episodes.length - 1;
-
-  player.pause();
-  player.removeAttribute("src");
-  player.load();
+ renderEpisodes();
+ updateControls();
 }
 
-previous.addEventListener("click", () => {
-  if (currentEpisode > 0) showEpisode(currentEpisode - 1);
-});
+function renderEpisodes(){
+ episodeList.innerHTML = "";
 
-next.addEventListener("click", () => {
-  if (currentEpisode < episodes.length - 1) {
-    showEpisode(currentEpisode + 1);
+ for(let i=1;i<=anime.episodes;i++){
+  const button = document.createElement("button");
+  button.className = "episode";
+  button.textContent = "Episode " + i;
+
+  if(i === currentEpisode){
+   button.classList.add("active");
   }
+
+  button.addEventListener("click",function(){
+   selectEpisode(i);
+  });
+
+  episodeList.appendChild(button);
+ }
+}
+
+function updateControls(){
+ previousButton.disabled = currentEpisode <= 1;
+ nextButton.disabled = currentEpisode >= anime.episodes;
+}
+
+previousButton.addEventListener("click",function(){
+ selectEpisode(currentEpisode - 1);
 });
 
-showEpisode(0);
+nextButton.addEventListener("click",function(){
+ selectEpisode(currentEpisode + 1);
+});
+
+if(anime.episodes > 0){
+ selectEpisode(1);
+}else{
+ previousButton.disabled = true;
+ nextButton.disabled = true;
+}
 </script>
 
 </body>
 </html>
-
