@@ -15,77 +15,96 @@
 
 body {
   background: #090b10;
-  color: white;
+  color: #fff;
   font-family: Arial, sans-serif;
 }
 
 header {
-  padding: 20px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
   background: #11141c;
+  padding: 17px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid #242936;
 }
 
 .logo {
   color: #ff3939;
   font-size: 25px;
-  font-weight: bold;
+  font-weight: 900;
+  letter-spacing: 1px;
 }
 
 nav a {
-  color: white;
+  color: #ddd;
   text-decoration: none;
-  margin-left: 15px;
+  margin-left: 18px;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: #ff3939;
 }
 
 .hero {
-  padding: 65px 25px;
-  background: linear-gradient(120deg, #251126, #101c30, #090b10);
+  padding: 55px 6%;
+  background: linear-gradient(120deg, #171b27, #300d15, #11141c);
 }
 
 .hero h1 {
-  font-size: 38px;
-  margin-bottom: 15px;
+  font-size: clamp(30px, 6vw, 48px);
+  margin-bottom: 12px;
+}
+
+.hero h1 span {
+  color: #ff3939;
 }
 
 .hero p {
-  color: #bbb;
-  margin-bottom: 25px;
+  color: #c2c5ce;
+  line-height: 1.6;
+  max-width: 550px;
 }
 
-.btn {
-  background: #ff3939;
-  color: white;
-  padding: 12px 22px;
-  border: none;
-  border-radius: 6px;
-  font-weight: bold;
-  cursor: pointer;
+.search-area {
+  padding: 25px 6% 5px;
 }
 
-section {
-  padding: 25px 18px;
-}
-
-section h2 {
-  margin-bottom: 20px;
-}
-
-.search {
+.search-area input {
   width: 100%;
-  padding: 14px;
-  background: #191d27;
-  border: 1px solid #333;
+  max-width: 600px;
+  padding: 14px 17px;
   border-radius: 8px;
+  border: 1px solid #303747;
+  outline: none;
+  background: #171b25;
   color: white;
-  margin-bottom: 20px;
+  font-size: 15px;
 }
 
-.grid {
+.search-area input:focus {
+  border-color: #ff3939;
+}
+
+.section {
+  padding: 28px 6% 45px;
+}
+
+.section-heading {
+  font-size: 23px;
+  margin-bottom: 22px;
+}
+
+.section-heading span {
+  color: #ff3939;
+}
+
+.anime-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 15px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
 }
 
 .card {
@@ -95,53 +114,96 @@ section h2 {
   text-decoration: none;
   border-radius: 10px;
   overflow: hidden;
-  }
-
-
-.poster {
-  height: 180px;
-  background: linear-gradient(135deg, #382044, #182d47);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 20px;
-  font-weight: bold;
-  color: #ff7777;
-  text-align: center;
+  border: 1px solid #252b38;
+  transition: transform .2s, border-color .2s;
 }
 
-.poster img {
+.card:hover {
+  transform: translateY(-4px);
+  border-color: #ff3939;
+}
+
+.card img {
   width: 100%;
-  height: 100%;
+  aspect-ratio: 3 / 4;
   object-fit: cover;
   display: block;
+  background: #222;
 }
 
-.card h3 {
+.card-info {
   padding: 12px;
-  font-size: 15px;
 }
 
-.card p {
-  padding: 0 12px 12px;
-  color: #aaa;
+.card-info h3 {
+  font-size: 15px;
+  margin-bottom: 7px;
+}
+
+.card-info p {
+  color: #aeb4c1;
   font-size: 12px;
 }
 
+.watch-label {
+  display: inline-block;
+  margin-top: 10px;
+  background: #ff3939;
+  color: white;
+  padding: 7px 12px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+#status {
+  color: #aeb4c1;
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+.empty {
+  color: #aeb4c1;
+  padding: 25px 0;
+  display: none;
+}
+
 footer {
-  text-align: center;
-  padding: 30px;
-  color: #777;
   background: #11141c;
+  border-top: 1px solid #252b38;
+  text-align: center;
+  padding: 25px 15px;
+  color: #858b98;
+  font-size: 13px;
+}
+
+footer strong {
+  color: #ff3939;
 }
 
 @media (min-width: 700px) {
-  .grid {
-    grid-template-columns: repeat(4, 1fr);
+  .anime-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+  }
+}
+
+@media (max-width: 420px) {
+  header {
+    padding: 15px 4%;
   }
 
-  .poster {
-    height: 240px;
+  nav a {
+    margin-left: 10px;
+  }
+
+  .hero {
+    padding: 42px 5%;
+  }
+
+  .section, .search-area {
+    padding-left: 5%;
+    padding-right: 5%;
   }
 }
 </style>
@@ -152,83 +214,182 @@ footer {
 <header>
   <div class="logo">MUGIWARA TV</div>
   <nav>
-    <a href="#">Home</a>
+    <a href="index.html">Home</a>
     <a href="#anime">Anime</a>
   </nav>
 </header>
 
-<div class="hero">
-  <h1>YOUR ANIME WORLD</h1>
-  <p>Discover your next anime adventure.</p>
-  <a href="#anime">
-    <button class="btn">Explore Anime</button>
-  </a>
-</div>
+<section class="hero">
+  <h1>WELCOME TO <span>MUGIWARA TV</span></h1>
+  <p>Explore anime, discover new adventures and continue watching your favourite stories.</p>
+</section>
 
-<section id="anime">
-  <h2>Explore Anime</h2>
-
+<section class="search-area">
   <input
-    class="search"
-    id="search"
     type="search"
+    id="searchInput"
     placeholder="Search anime..."
+    autocomplete="off"
   >
+</section>
 
-  <div class="grid" id="animeGrid">
-
-    <a class="card" href="watch.html?anime=one-piece">
-  <div class="poster">
-<img src="1795447748834.jpg" alt="One Piece poster">
-  </div>
-  <h3>One Piece</h3>
-  <p>Adventure • Action • Fantasy</p>
-    </a>
-
-    <a class="card" href="watch.html?anime=naruto">
-      <div class="poster">
-        <img src="anime-gallery3.webp" alt="Naruto poster">
-      </div>
-      <h3>Naruto Shippuden</h3>
-      <p>Action • Adventure • Ninja</p>
-    </a>
-
-    <a class="card" href="watch.html?anime=demon-slayer">
-      <div class="poster">
-  <img src="demon-slayer.jpg" alt="Demon Slayer poster">
-      </div>
-      <h3>Demon Slayer</h3>
-      <p>Action • Supernatural • Fantasy</p>
-    </a>
-<a class="card" href="watch.html?anime=jujutsu-kaisen">
-      <div class="poster">
-  <img src="jujutsu-kaisen.jpg" alt="Jujutsu Kaisen poster">
-        </div>
-      <h3>Jujutsu Kaisen</h3>
-      <p>Action • Dark Fantasy</p>
-</a>
-
-  </div>
+<section class="section" id="anime">
+  <h2 class="section-heading">POPULAR <span>ANIME</span></h2>
+  <p id="status">Loading anime...</p>
+  <div class="anime-grid" id="animeGrid"></div>
+  <p class="empty" id="emptyMessage">No anime found.</p>
 </section>
 
 <footer>
-  <p>© 2026 MUGIWARA TV</p>
-  <p>Anime lives here.</p>
+  <p><strong>MUGIWARA TV</strong></p>
+  <p style="margin-top:8px;">Your anime experience starts here.</p>
 </footer>
 
 <script>
-const search = document.getElementById("search");
+const SUPABASE_URL = "https://alvgzffkvedfoiajevfv.supabase.co";
+const SUPABASE_KEY = "sb_publishable_MYvQ-A265gIKrgGl-WhKCg_OBqIzip1";
 
-search.addEventListener("input", function () {
-  const value = search.value.toLowerCase().trim();
+// Local backup data: posters and cards remain visible
+// even if the database is temporarily unavailable.
+const defaultAnime = [
+  {
+    title: "One Piece",
+    slug: "one-piece",
+    genre: "Adventure • Action",
+    poster_url: "1795447748834.jpg"
+  },
+  {
+    title: "Naruto Shippuden",
+    slug: "naruto",
+    genre: "Action • Adventure",
+    poster_url: "anime-gallery3.webp"
+  },
+  {
+    title: "Demon Slayer",
+    slug: "demon-slayer",
+    genre: "Action • Fantasy",
+    poster_url: "demon-slayer.jpg"
+  },
+  {
+    title: "Jujutsu Kaisen",
+    slug: "jujutsu-kaisen",
+    genre: "Action • Supernatural",
+    poster_url: "jujutsu-kaisen.jpg"
+  }
+];
 
-  document.querySelectorAll(".card").forEach(function (card) {
-    card.style.display =
-      card.innerText.toLowerCase().includes(value)
-      ? "block"
-      : "none";
+let animeList = [...defaultAnime];
+
+const grid = document.getElementById("animeGrid");
+const searchInput = document.getElementById("searchInput");
+const statusText = document.getElementById("status");
+const emptyMessage = document.getElementById("emptyMessage");
+
+function safeText(value) {
+  return String(value || "");
+}
+
+function renderAnime() {
+  const search = searchInput.value.trim().toLowerCase();
+
+  const filtered = animeList.filter(anime => {
+    return safeText(anime.title).toLowerCase().includes(search) ||
+           safeText(anime.genre).toLowerCase().includes(search);
   });
-});
+
+  grid.innerHTML = "";
+
+  filtered.forEach(anime => {
+    const slug = safeText(anime.slug);
+    const title = safeText(anime.title);
+    const genre = safeText(anime.genre) || "Anime";
+
+    const card = document.createElement("a");
+    card.className = "card";
+    card.href = "watch.html?anime=" + encodeURIComponent(slug);
+
+    const poster = document.createElement("img");
+    poster.src = safeText(anime.poster_url);
+    poster.alt = title;
+    poster.loading = "lazy";
+
+    poster.onerror = function() {
+      this.style.visibility = "hidden";
+    };
+
+    const info = document.createElement("div");
+    info.className = "card-info";
+
+    const heading = document.createElement("h3");
+    heading.textContent = title;
+
+    const genreText = document.createElement("p");
+    genreText.textContent = genre;
+
+    const label = document.createElement("span");
+    label.className = "watch-label";
+    label.textContent = "WATCH NOW";
+
+    info.appendChild(heading);
+    info.appendChild(genreText);
+    info.appendChild(label);
+
+    card.appendChild(poster);
+    card.appendChild(info);
+
+    grid.appendChild(card);
+  });
+
+  emptyMessage.style.display = filtered.length ? "none" : "block";
+}
+
+searchInput.addEventListener("input", renderAnime);
+
+async function loadAnime() {
+  try {
+    const response = await fetch(
+      SUPABASE_URL + "/rest/v1/Anime?select=title,slug,description,poster_url,genre",
+      {
+        headers: {
+          "apikey": SUPABASE_KEY,
+          "Authorization": "Bearer " + SUPABASE_KEY
+        }
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error("Database request failed: " + response.status);
+    }
+
+    const databaseAnime = await response.json();
+
+    // Merge database records with local cards.
+    // Existing local posters are kept if the database poster is empty.
+    databaseAnime.forEach(item => {
+      const existing = animeList.find(
+        anime => anime.slug === item.slug
+      );
+
+      if (existing) {
+        Object.assign(existing, item, {
+          poster_url: item.poster_url || existing.poster_url
+        });
+      } else {
+        animeList.push(item);
+      }
+    });
+
+    statusText.textContent = "Anime collection";
+  } catch (error) {
+    statusText.textContent = "Anime collection";
+    console.log("Using local anime data:", error);
+  }
+
+  renderAnime();
+}
+
+renderAnime();
+loadAnime();
 </script>
 
 </body>
