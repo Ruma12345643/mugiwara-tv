@@ -238,6 +238,10 @@ footer strong {
   <p id="status">Loading anime...</p>
   <div class="anime-grid" id="animeGrid"></div>
   <p class="empty" id="emptyMessage">No anime found.</p>
+</section><section class="section" id="latest-episodes">
+  <h2 class="section-heading">LATEST <span>EPISODES</span></h2>
+  <p id="episodeStatus">Loading episodes...</p>
+  <div class="anime-grid" id="latestEpisodesGrid"></div>
 </section>
 
 <footer>
@@ -389,7 +393,54 @@ async function loadAnime() {
 }
 
 renderAnime();
-loadAnime();
+loadAnime();async function loadLatestEpisodes() {
+  const grid = document.getElementById("latestEpisodesGrid");
+  const status = document.getElementById("episodeStatus");
+
+  try {
+    const response = await fetch(
+      SUPABASE_URL + "/rest/v1/Episodes?select=anime_slug,episode_number,episode_title&order=id.desc&limit=8",
+      {
+        headers: {
+          "apikey": SUPABASE_KEY,
+          "Authorization": "Bearer " + SUPABASE_KEY
+        }
+      }
+    );
+
+    if (!response.ok) throw new Error("Could not load episodes");
+
+    const episodes = await response.json();
+    grid.innerHTML = "";
+
+    if (episodes.length === 0) {
+      status.textContent = "No episodes added yet.";
+      return;
+    }
+
+    status.textContent = "";
+
+    episodes.forEach(ep => {
+      const card = document.createElement("a");
+      card.className = "card";
+      card.href = "watch.html?anime=" + encodeURIComponent(ep.anime_slug);
+
+      const heading = document.createElement("h3");
+      heading.textContent = ep.episode_title;
+
+      const info = document.createElement("p");
+      info.textContent = ep.anime_slug + " • Episode " + ep.episode_number;
+
+      card.appendChild(heading);
+      card.appendChild(info);
+      grid.appendChild(card);
+    });
+  } catch (error) {
+    status.textContent = "Unable to load latest episodes.";
+  }
+}
+
+loadLatestEpisodes();
 </script>
 
 </body>
