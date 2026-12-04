@@ -314,7 +314,11 @@ function renderAnime() {
 
 if (anime && anime.poster_url) {
   const poster = document.createElement("img");
-  poster.src = anime.poster_url;
+  poster.src = anime.poster_url || "";
+poster.onerror = function() {
+  this.style.display = "none";
+};
+poster.loading = "lazy";
   poster.alt = anime.title;
   poster.style.width = "100%";
   poster.style.borderRadius = "10px";
