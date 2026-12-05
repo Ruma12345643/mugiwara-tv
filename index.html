@@ -293,6 +293,7 @@ function safeText(value) {
   return String(value || "");
 }
 
+
 function renderAnime() {
   const search = searchInput.value.trim().toLowerCase();
 
@@ -309,21 +310,7 @@ function renderAnime() {
     const genre = safeText(anime.genre) || "Anime";
 
     const card = document.createElement("a");
-    card.className = "anime-card";
-    const anime = animeList.find(a => a.slug === ep.anime_slug);
-
-if (anime && anime.poster_url) {
-  const poster = document.createElement("img");
-  poster.src = anime.poster_url || "";
-poster.onerror = function() {
-  this.style.display = "none";
-};
-poster.loading = "lazy";
-  poster.alt = anime.title;
-  poster.style.width = "100%";
-  poster.style.borderRadius = "10px";
-  card.appendChild(poster);
-  }
+    card.className = "card";
     card.href = "watch.html?anime=" + encodeURIComponent(slug);
 
     const poster = document.createElement("img");
@@ -359,10 +346,8 @@ poster.loading = "lazy";
   });
 
   emptyMessage.style.display = filtered.length ? "none" : "block";
-}
-
-searchInput.addEventListener("input", renderAnime);
-
+  }
+  searchInput.addEventListener("input", renderAnime);
 async function loadAnime() {
   try {
     const response = await fetch(
@@ -448,8 +433,25 @@ const animeList = await animeResponse.json();
     episodes.forEach(ep => {
       const card = document.createElement("a");
       card.className = "card";
-      card.href = "watch.html?anime=" + encodeURIComponent(ep.anime_slug);
+      
+card.href = "watch.html?anime=" + encodeURIComponent(ep.anime_slug);
 
+const anime = animeList.find(
+  a => (a.slug || "").trim().toLowerCase() ===
+       (ep.anime_slug || "").trim().toLowerCase()
+);
+
+if (anime && anime.poster_url) {
+  const poster = document.createElement("img");
+  poster.src = anime.poster_url;
+  poster.alt = anime.title;
+  poster.loading = "lazy";
+  poster.onerror = function() {
+    this.style.display = "none";
+  };
+  card.appendChild(poster);
+  }
+  
       const heading = document.createElement("h3");
       heading.textContent = ep.episode_title;
 
