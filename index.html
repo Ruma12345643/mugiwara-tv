@@ -463,7 +463,7 @@ if (anime && anime.poster_url) {
       grid.appendChild(card);
     });
   } catch (error) {
-    status.textContent = "Unable to load latest episodes.";
+    status.textContent = "Error: " + error.message;
   }
 }
 
