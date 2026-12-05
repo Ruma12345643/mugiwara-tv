@@ -407,7 +407,12 @@ loadAnime();async function loadLatestEpisodes() {
       }
     );
 
-    if (!response.ok) throw new Error("Episodes request failed: " + response.status);
+if (!response.ok) {
+  const errorDetails = await response.text();
+  throw new Error(
+    "Episodes request failed: " + response.status + " - " + errorDetails
+  );
+          }
 
   const episodes = await response.json();
     const animeResponse = await fetch(
