@@ -369,9 +369,12 @@ async function loadAnime() {
     // Merge database records with local cards.
     // Existing local posters are kept if the database poster is empty.
     databaseAnime.forEach(item => {
-      const existing = animeList.find(
-        anime => anime.slug === item.slug
-      );
+      const existing = animeList.find(anime =>
+  (anime.slug || "").trim().toLowerCase() ===
+  (item.slug || "").trim().toLowerCase() ||
+  (anime.title || "").trim().toLowerCase() ===
+  (item.title || "").trim().toLowerCase()
+);
 
       if (existing) {
         Object.assign(existing, item, {
@@ -435,7 +438,12 @@ const animeList = await animeResponse.json();
 
     status.textContent = "";
 
-    episodes.forEach(ep => {
+    const latestEpisodes = episodes
+  .filter(ep => (ep.anime_slug || "").trim().toLowerCase() === "one-piece")
+  .sort((a, b) => Number(b.episode_number) - Number(a.episode_number))
+  .slice(0, 5);
+
+latestEpisodes.forEach(ep => {
       const card = document.createElement("a");
       card.className = "card";
       
