@@ -311,7 +311,7 @@ function renderAnime() {
 
     const card = document.createElement("a");
     card.className = "card";
-    card.href = "watch.html?anime=" + encodeURIComponent(slug);
+    card.href = "anime.html?anime=" + encodeURIComponent(slug);
 
     const poster = document.createElement("img");
     poster.src = safeText(anime.poster_url);
