@@ -398,7 +398,7 @@ loadAnime();async function loadLatestEpisodes() {
 
   try {
     const response = await fetch(
-      SUPABASE_URL + "/rest/v1/Episodes?select=anime_slug,episode_number,episode_title&order=id.desc&limit=8",
+      SUPABASE_URL + "/rest/v1/Episodes?select=anime_slug,episode_number,episode_title&order=id.desc&limit=5",
       {
         headers: {
           "apikey": SUPABASE_KEY,
