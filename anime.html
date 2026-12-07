@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anime Details | MUGIWARA TV</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #090909;
+  color: #fff;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: #111;
+  padding: 17px 5%;
+  border-bottom: 1px solid #292929;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  color: #e50914;
+  font-size: 24px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.back {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.container {
+  width: 90%;
+  max-width: 1100px;
+  margin: 35px auto;
+}
+
+.details {
+  display: flex;
+  gap: 28px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.poster {
+  width: 230px;
+  max-width: 100%;
+  border-radius: 10px;
+  object-fit: cover;
+  background: #222;
+}
+
+.info {
+  flex: 1;
+  min-width: 250px;
+}
+
+h1 {
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+.genre {
+  color: #ff5252;
+  margin-bottom: 18px;
+}
+
+.description {
+  color: #bbb;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.count {
+  color: #aaa;
+  margin-bottom: 22px;
+}
+
+.watch-btn {
+  display: inline-block;
+  background: #e50914;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.section-title {
+  margin: 38px 0 20px;
+  font-size: 23px;
+  border-left: 4px solid #e50914;
+  padding-left: 12px;
+}
+
+.episode-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.episode {
+  background: #171717;
+  border: 1px solid #292929;
+  padding: 16px;
+  border-radius: 7px;
+  color: white;
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+.episode:hover {
+  border-color: #e50914;
+  background: #211010;
+}
+
+.episode strong {
+  display: block;
+  color: #ff424a;
+  margin-bottom: 7px;
+}
+
+.episode span {
+  color: #bbb;
+  font-size: 13px;
+}
+
+.message {
+  color: #aaa;
+  padding: 20px 0;
+}
+
+@media(max-width: 600px) {
+  .details {
+    flex-direction: column;
+  }
+
+  .poster {
+    width: 180px;
+  }
+
+  h1 {
+    font-size: 26px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a class="logo" href="index.html">MUGIWARA TV</a>
+  <a class="back" href="index.html">← Home</a>
+</header>
+
+<main class="container">
+
+  <div id="details" class="message">Loading anime details...</div>
+
+  <h2 class="section-title">Episodes</h2>
+  <div id="episodes" class="episode-list">
+    <p class="message">Loading episodes...</p>
+  </div>
+
+</main>
+
+<script>
+const SUPABASE_URL = "https://alvgzffkvedfoiajevfv.supabase.co";
+const SUPABASE_KEY = "sb_publishable_MYVq-A265gIKrgGl-WhKCg_OBqIzip1";
+
+const params = new URLSearchParams(window.location.search);
+const slug = params.get("anime");
+
+const detailsBox = document.getElementById("details");
+const episodesBox = document.getElementById("episodes");
+
+const headers = {
+  "apikey": SUPABASE_KEY,
+  "Authorization": "Bearer " + SUPABASE_KEY
+};
+
+async function loadAnimePage() {
+  if (!slug) {
+    detailsBox.innerHTML = '<p class="message">Anime not found. Please return home.</p>';
+    episodesBox.innerHTML = "";
+    return;
+  }
+
+  try {
+    const animeResponse = await fetch(
+      SUPABASE_URL +
+      "/rest/v1/Anime?select=title,slug,description,poster_url,genre&slug=eq." +
+      encodeURIComponent(slug),
+      { headers }
+    );
+
+    if (!animeResponse.ok) {
+      throw new Error("Could not load anime details.");
+    }
+
+    const animeData = await animeResponse.json();
+
+    if (!animeData.length) {
+      detailsBox.innerHTML = '<p class="message">Anime not found.</p>';
+      episodesBox.innerHTML = "";
+      return;
+    }
+
+    const anime = animeData[0];
+
+    const episodeResponse = await fetch(
+      SUPABASE_URL +
+      "/rest/v1/Episodes?select=episode_number,episode_title&anime_slug=eq." +
+      encodeURIComponent(slug) +
+      "&order=episode_number.asc",
+      { headers }
+    );
+
+    if (!episodeResponse.ok) {
+      throw new Error("Could not load episodes.");
+    }
+
+    const episodeData = await episodeResponse.json();
+
+    detailsBox.innerHTML = `
+      <div class="details">
+        <img class="poster"
+          src="${escapeHTML(anime.poster_url || "")}"
+          alt="${escapeHTML(anime.title)}"
+          onerror="this.style.display='none'">
+
+        <div class="info">
+          <h1>${escapeHTML(anime.title)}</h1>
+          <p class="genre">${escapeHTML(anime.genre || "Anime")}</p>
+          <p class="description">
+            ${escapeHTML(anime.description || "No description available yet.")}
+          </p>
+          <p class="count">
+            Total Episodes: ${episodeData.length}
+          </p>
+          <a class="watch-btn"
+             href="watch.html?anime=${encodeURIComponent(slug)}">
+             ▶ Watch Now
+          </a>
+        </div>
+      </div>
+    `;
+
+    episodesBox.innerHTML = "";
+
+    if (!episodeData.length) {
+      episodesBox.innerHTML = '<p class="message">No episodes added yet.</p>';
+      return;
+    }
+
+    episodeData.forEach(ep => {
+      const link = document.createElement("a");
+      link.className = "episode";
+      link.href = "watch.html?anime=" + encodeURIComponent(slug);
+
+      const number = document.createElement("strong");
+      number.textContent = "Episode " + ep.episode_number;
+
+      const title = document.createElement("span");
+      title.textContent = ep.episode_title || "Untitled Episode";
+
+      link.appendChild(number);
+      link.appendChild(title);
+      episodesBox.appendChild(link);
+    });
+
+  } catch (error) {
+    detailsBox.innerHTML =
+      '<p class="message">Something went wrong. Please check your connection and Supabase settings.</p>';
+
+    episodesBox.innerHTML = "";
+    console.error(error);
+  }
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+loadAnimePage();
+</script>
+
+</body>
+  </html>
+  
